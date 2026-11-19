@@ -22,6 +22,14 @@ Algoritmos comparados:
 | **KMeans** | Particiona minimizando la distancia al centroide (grupos convexos) | `n_clusters = 4` |
 | **KMeans-RKHS** | KMeans sobre la matriz kernel RBF (espacio de características) | 16 valores de `gamma` entre 0.001 y 500 |
 
+### El dataset
+
+Puntos 2D con cuatro estructuras: dos nubes compactas (convexas) y dos anillos concéntricos (no convexos). Esta mezcla hace que ningún algoritmo clásico domine por sí solo.
+
+<p align="center">
+  <img src="img/01_dataset_original.png" alt="Dataset original sin agrupar" width="480">
+</p>
+
 ---
 
 ## 🧪 Metodología
@@ -39,8 +47,33 @@ Algoritmos comparados:
 
 ### Hiperparámetros óptimos (selección visual)
 
-- **DBSCAN**: `eps = 1.8`, `min_samples = 3` → 4 grupos, 0 puntos de ruido (Silhouette = 0.544, Calinski-Harabasz = 7411.4)
+- **DBSCAN**: `eps = 1.8`, `min_samples = 3` → 4 grupos, 0 puntos de ruido
 - **KMeans-RKHS**: `gamma = 0.03` (rango válido aproximado: 0.03 – 0.1)
+
+<details>
+<summary>Ver exploración completa de hiperparámetros</summary>
+
+**DBSCAN** (cuadrícula 6×3: `eps` × `min_samples`)
+
+![Exploración DBSCAN](img/02_dbscan_grid.png)
+
+**KMeans-RKHS** (cuadrícula 4×4: `gamma`)
+
+![Exploración KMeans-RKHS](img/04_kmeans_rkhs_grid.png)
+
+</details>
+
+### Comparación final de los tres agrupamientos
+
+![Comparación de agrupamientos finales](img/05_comparacion_final.png)
+
+| Algoritmo | Silhouette | Calinski-Harabasz | ¿Recupera las 4 formas? |
+|---|:--:|:--:|:--:|
+| DBSCAN | 0.544 | 7411.4 | ✅ |
+| KMeans | **0.602** | **10784.4** | ❌ |
+| KMeans-RKHS | 0.544 | 7411.4 | ✅ |
+
+> KMeans obtiene los índices internos más altos y, sin embargo, parte los anillos en trozos. Es el mejor ejemplo de por qué Silhouette y Calinski-Harabasz no sirven como único criterio con formas no convexas.
 
 ### Validación externa
 
@@ -52,10 +85,7 @@ Algoritmos comparados:
 
 > Los puntos de ruido de DBSCAN se excluyen en las comparaciones que lo involucran.
 
-<!-- Añade aquí tus capturas, por ejemplo:
-![Comparación final](img/comparacion_final.png)
-![Validación externa](img/validacion_externa.png)
--->
+![Validación externa entre algoritmos](img/06_validacion_externa.png)
 
 ---
 
@@ -88,7 +118,7 @@ Si lo ejecutas en local, sustituye las líneas `!pip` y `!gdown` por tus propios
 ```
 ├── Practica6_fernandoyucsan_chang_cam.ipynb   # Notebook principal
 ├── dataset_p6.csv                             # Dataset 2D (se descarga con gdown)
-├── img/                                       # Capturas de resultados (opcional)
+├── img/                                       # Gráficos de resultados usados en este README
 └── README.md
 ```
 
