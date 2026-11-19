@@ -50,8 +50,7 @@ Puntos 2D con cuatro estructuras: dos nubes compactas (convexas) y dos anillos c
 - **DBSCAN**: `eps = 1.8`, `min_samples = 3` → 4 grupos, 0 puntos de ruido
 - **KMeans-RKHS**: `gamma = 0.03` (rango válido aproximado: 0.03 – 0.1)
 
-<details>
-<summary>Ver exploración completa de hiperparámetros</summary>
+#### Exploración de hiperparámetros
 
 **DBSCAN** (cuadrícula 6×3: `eps` × `min_samples`)
 
@@ -61,7 +60,11 @@ Puntos 2D con cuatro estructuras: dos nubes compactas (convexas) y dos anillos c
 
 ![Exploración KMeans-RKHS](img/04_kmeans_rkhs_grid.png)
 
-</details>
+**KMeans** (4 grupos, con centroides)
+
+<p align="center">
+  <img src="img/03_kmeans.png" alt="KMeans con 4 grupos" width="480">
+</p>
 
 ### Comparación final de los tres agrupamientos
 
