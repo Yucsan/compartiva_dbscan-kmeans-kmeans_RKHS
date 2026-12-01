@@ -1,5 +1,7 @@
 # 🔬 Clustering con DBSCAN, KMeans y KMeans-RKHS
 
+[English version](README.en.md)
+
 Comparativa de tres algoritmos de agrupamiento no supervisado sobre un dataset 2D con **cuatro formas geométricas** (estructuras convexas y no convexas), combinando exploración de hiperparámetros, validación interna y validación externa.
 
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
