@@ -114,15 +114,14 @@ pip install numpy pandas matplotlib scikit-learn gdown
 1. Abre el notebook en Colab: [Práctica 6](https://colab.research.google.com/drive/1S5QVEQhMRbLLhGSgFTo8GTAzSvAfYxzJ)
 2. Ejecuta las celdas en orden. El dataset (`dataset_p6.csv`) se descarga automáticamente.
 
-Si lo ejecutas en local, sustituye las líneas `!pip` y `!gdown` por tus propios comandos de terminal y coloca `dataset_p6.csv` junto al script.
+Si lo ejecutas en local, sustituye las líneas `!pip` y `!gdown` por tus propios comandos de terminal y coloca `dataset_p6.csv` junto al notebook.
 
 ---
 
 ## 📁 Estructura
 
 ```
-├── Practica6_fernandoyucsan_chang_cam.ipynb   # Notebook principal
-├── dataset_p6.csv                             # Dataset 2D (se descarga con gdown)
+├── Práctica6_fernandoyucsan_chang_cam.ipynb   # Notebook principal
 ├── img/                                       # Gráficos de resultados usados en este README
 └── README.md
 ```
@@ -138,4 +137,4 @@ Si lo ejecutas en local, sustituye las líneas `!pip` y `!gdown` por tus propios
 ## 👤 Autor
 
 **Fernando Yucsan Chang Cam**
-[GitHub](https://github.com/tu-usuario) · [LinkedIn](https://linkedin.com/in/tu-perfil)
+[GitHub](https://github.com/Yucsan) · [LinkedIn](https://www.linkedin.com/in/yucsan)
